@@ -34,6 +34,14 @@ export default defineNuxtConfig({
           'remark-breaks': {},
           'remark-custom-header-id': {},
         },
+        rehypePlugins: {
+          'rehype-external-links': {
+            options: {
+              target: '_blank',
+              rel: ['noopener', 'noreferrer'],
+            },
+          },
+        },
       },
     },
   },
