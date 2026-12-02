@@ -33,16 +33,6 @@ useSeoMeta({
     title="Cross-platform Apps"
     description="I like Electron, even though many people don't."
   >
-    <template #links>
-      <UButton
-        to="https://github.com/CyanSalt/homebrew-cask"
-        target="_blank"
-        label="Install with Homebrew Cask"
-        trailing-icon="i-lucide:arrow-right"
-        variant="outline"
-        size="xl"
-      />
-    </template>
     <UPageGrid>
       <UPageCard
         title="Commas"
@@ -120,6 +110,7 @@ useSeoMeta({
       >
         <template #footer>
           <ProjectCardActions
+            url="https://bugti-test.vercel.app/"
             repository="CyanSalt/bugti"
             ai="auto"
           />
@@ -254,6 +245,7 @@ useSeoMeta({
         </template>
         <template #footer>
           <ProjectCardActions
+            url="https://roughness.vercel.app/"
             name="roughness"
             repository="CyanSalt/roughness"
           />

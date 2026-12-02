@@ -34,6 +34,8 @@ const post = computed(() => {
   }
 })
 
+const tocLinks = computed(() => post.value?.body.toc?.links ?? [])
+
 const { data: surround } = await useAsyncData(() => `surround:${route.path}`, () => {
   return queryCollectionItemSurroundings('posts', route.path).order('createdAt', 'ASC')
 })
@@ -45,8 +47,17 @@ useHead(() => ({
 </script>
 
 <template>
-  <UContainer v-if="post">
-    <UPage :ui="{ center: 'lg:col-span-8 lg:only:col-start-2' }">
+  <UContainer v-if="post" class="max-w-[50rem] lg:max-w-none">
+    <UPage
+      class="lg:gap-0"
+      :ui="{
+        root: tocLinks.length
+          ? 'lg:grid-cols-[minmax(10rem,1fr)_minmax(0,50rem)_minmax(0,1fr)]'
+          : 'lg:grid-cols-[minmax(0,1fr)_minmax(0,50rem)_minmax(0,1fr)]',
+        center: 'lg:col-span-1 lg:col-start-2 lg:px-8',
+        right: 'lg:col-span-1 lg:col-start-1 lg:row-start-1 lg:me-0 lg:w-full lg:max-w-64 lg:self-start lg:justify-self-end',
+      }"
+    >
       <UPageBody>
         <UPageHeader :title="post.title" class="border-none mb-0" />
         <ContentRenderer :value="post" class="prose" />
@@ -72,8 +83,17 @@ useHead(() => ({
           lang="zh-Hans"
         />
       </UPageBody>
-      <template v-if="post.body.toc?.links.length" #right>
-        <UContentToc :links="post.body.toc.links" />
+      <template v-if="tocLinks.length" #right>
+        <UContentToc
+          :links="tocLinks"
+          class="top-[calc(var(--ui-header-height)+8*var(--spacing))]"
+          :ui="{
+            container: 'lg:pt-[calc((8+5-1.5)*var(--spacing))]',
+            trigger: 'lg:mt-[-0.5lh]',
+          }"
+        >
+          <UIcon name="i-lucide:text-align-start" class="size-5 align-middle" />
+        </UContentToc>
       </template>
     </UPage>
   </UContainer>

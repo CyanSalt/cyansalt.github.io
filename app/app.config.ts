@@ -18,7 +18,7 @@ export default defineAppConfig({
       img: {
         variants: {
           width: {
-            false: 'mx-auto w-auto max-w-[50%]',
+            false: 'mx-auto w-auto max-w-[80%]',
           },
         },
       },

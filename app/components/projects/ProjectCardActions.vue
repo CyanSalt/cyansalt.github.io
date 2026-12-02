@@ -1,14 +1,16 @@
 <script lang="ts" setup>
+import { useClipboard } from '@vueuse/core'
 import { computed } from '#imports'
 
-const { name, repository, ai } = defineProps<{
+const { name, url, repository, cask, ai } = defineProps<{
   name?: string,
+  url?: string,
   repository?: string,
   cask?: string,
   ai?: 'none' | 'hint' | 'assist' | 'pair' | 'copilot' | 'auto',
 }>()
 
-const aiUI = computed(() => {
+const aiClass = computed(() => {
   switch (ai) {
     case 'hint':
       return 'bg-lime-500/15 dark:bg-lime-400/15 text-lime-800 dark:text-lime-300'
@@ -26,6 +28,8 @@ const aiUI = computed(() => {
       return undefined
   }
 })
+
+const { copy, copied } = useClipboard()
 </script>
 
 <template>
@@ -35,9 +39,17 @@ const aiUI = computed(() => {
       label="AI"
       color="neutral"
       variant="soft"
-      :class="aiUI"
+      :class="aiClass"
     />
     <div class="ms-auto flex flex-wrap items-center justify-end gap-2">
+      <UButton
+        v-if="url"
+        :to="url"
+        icon="i-lucide:globe"
+        color="neutral"
+        variant="link"
+        size="sm"
+      />
       <UButton
         v-if="repository"
         :to="`https://github.com/${repository}`"
@@ -57,7 +69,15 @@ const aiUI = computed(() => {
         class="hover:text-[#CB3837]"
         size="sm"
       />
-      <slot></slot>
+      <UButton
+        v-if="cask"
+        type="button"
+        :icon="copied ? 'i-lucide:copy-check' : 'i-lucide:terminal'"
+        :color="copied ? 'success' : 'neutral'"
+        variant="link"
+        size="sm"
+        @click="copy(`brew install --cask ${cask}`)"
+      />
     </div>
   </div>
 </template>

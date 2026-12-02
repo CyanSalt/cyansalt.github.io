@@ -33,6 +33,7 @@
     "@iconify-json/simple-icons": "^1.2.103",
     "@nuxt/content": "^3.17.0",
     "@nuxt/ui": "^4.13.0",
+    "@vueuse/core": "^14.4.0",
     "nuxt": "^4.6.4",
     "rehype-external-links": "^3.0.0",
     "remark-breaks": "^4.0.0",
