@@ -1,8 +1,6 @@
 <script lang="ts" setup>
 import { useSeoMeta } from '#imports'
-import AIBadge from '~/components/projects/AIBadge.vue'
-import NpmCard from '~/components/projects/NpmCard.vue'
-import ShieldsBadge from '~/components/projects/ShieldsBadge.vue'
+import ProjectCardActions from '~/components/projects/ProjectCardActions.vue'
 
 const title = 'My Projects'
 const description = 'None of them were created with AI unless otherwise specified.'
@@ -47,10 +45,9 @@ useSeoMeta({
     </template>
     <UPageGrid>
       <UPageCard
-        to="https://github.com/CyanSalt/commas"
-        target="_blank"
         title="Commas"
         description="A hackable, pluggable terminal, and also a command runner"
+        :ui="{ footer: 'self-stretch' }"
         spotlight
       >
         <template #leading>
@@ -61,17 +58,16 @@ useSeoMeta({
           >
         </template>
         <template #footer>
-          <ShieldsBadge
-            pathname="/github/v/release/CyanSalt/commas"
-            alt="Version"
+          <ProjectCardActions
+            repository="CyanSalt/commas"
+            cask="cyansalt/cask/commas"
           />
         </template>
       </UPageCard>
       <UPageCard
-        to="https://github.com/CyanSalt/lyrically"
-        target="_blank"
         title="Lyrically"
         description="Music player inspired by Lyric Speaker"
+        :ui="{ footer: 'self-stretch' }"
         spotlight
       >
         <template #leading>
@@ -82,17 +78,16 @@ useSeoMeta({
           >
         </template>
         <template #footer>
-          <ShieldsBadge
-            pathname="/github/v/release/CyanSalt/lyrically"
-            alt="Version"
+          <ProjectCardActions
+            repository="CyanSalt/lyrically"
+            cask="cyansalt/cask/lyrically"
           />
         </template>
       </UPageCard>
       <UPageCard
-        to="https://github.com/CyanSalt/re-pwsbh"
-        target="_blank"
         title="強風オールバック"
         description="Cross-platform remaster of PowerfulWindSlickedBackHair"
+        :ui="{ footer: 'self-stretch' }"
         spotlight
       >
         <template #leading>
@@ -103,9 +98,9 @@ useSeoMeta({
           >
         </template>
         <template #footer>
-          <ShieldsBadge
-            pathname="/github/v/release/CyanSalt/re-pwsbh"
-            alt="Version"
+          <ProjectCardActions
+            repository="CyanSalt/re-pwsbh"
+            cask="cyansalt/cask/re-pwsbh"
           />
         </template>
       </UPageCard>
@@ -117,15 +112,17 @@ useSeoMeta({
   >
     <UPageGrid>
       <UPageCard
-        to="https://github.com/CyanSalt/bugti"
-        target="_blank"
         icon="i-lucide:bug"
         title="BUGTI"
         description="Programmer personality test about the trade-offs behind your coding decisions"
+        :ui="{ footer: 'self-stretch' }"
         spotlight
       >
         <template #footer>
-          <AIBadge level="auto" />
+          <ProjectCardActions
+            repository="CyanSalt/bugti"
+            ai="auto"
+          />
         </template>
       </UPageCard>
     </UPageGrid>
@@ -136,43 +133,62 @@ useSeoMeta({
   >
     <UPageGrid>
       <UPageCard
-        to="https://github.com/CyanSalt/skills"
-        target="_blank"
         icon="i-simple-icons:agentskills"
         title="cyansalt/skills"
         description="My agent skills"
+        :ui="{ footer: 'self-stretch' }"
         spotlight
       >
         <template #footer>
-          <AIBadge level="auto" />
+          <ProjectCardActions
+            repository="CyanSalt/skills"
+            ai="auto"
+          />
         </template>
       </UPageCard>
       <UPageCard
-        to="https://github.com/CyanSalt/dsh-plugins"
-        target="_blank"
         icon="i-simple-icons:deepseek"
         title="cyansalt/dsh-plugins"
         description="My DeepSeek Harness (DSH) plugins"
+        :ui="{ footer: 'self-stretch' }"
         spotlight
       >
         <template #footer>
-          <AIBadge level="copilot" />
+          <ProjectCardActions
+            repository="CyanSalt/dsh-plugins"
+            ai="copilot"
+          />
         </template>
       </UPageCard>
-      <NpmCard
-        name="decision-pony"
+      <UPageCard
+        title="decision-pony"
         icon="i-lucide:chess-knight"
         description="OpenAI Decisions API and TypeSafe API (Jev) polyfill with conversational LLM protocols"
+        :ui="{ footer: 'self-stretch' }"
+        spotlight
       >
         <template #footer>
-          <AIBadge level="copilot" />
+          <ProjectCardActions
+            name="decision-pony"
+            repository="CyanSalt/decision-pony"
+            ai="copilot"
+          />
         </template>
-      </NpmCard>
-      <NpmCard
-        name="openai-ollama"
+      </UPageCard>
+      <UPageCard
+        title="openai-ollama"
         icon="i-simple-icons:ollama"
         description="Create a local Ollama proxy service for the OpenAI compatible backend"
-      />
+        :ui="{ footer: 'self-stretch' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="openai-ollama"
+            repository="CyanSalt/openai-ollama"
+          />
+        </template>
+      </UPageCard>
     </UPageGrid>
   </UPageSection>
   <UPageSection
@@ -180,30 +196,53 @@ useSeoMeta({
     description="Vue is my preferred front-end framework."
   >
     <UPageGrid>
-      <NpmCard
-        name="@legacy-vue/compiler-sfc"
-        to="https://github.com/CyanSalt/compiler-sfc"
+      <UPageCard
+        title="@legacy-vue/compiler-sfc"
         icon="i-simple-icons:vuedotjs"
         description="A drop-in replacement for @vue/compiler-sfc for Vue legacy versions (2.7.x)"
-        :ui="{ leadingIcon: 'text-[#4FC08D]' }"
-      />
-      <NpmCard
-        name="@legacy-vue/vite-plugin-vue2"
-        to="https://github.com/CyanSalt/vite-plugin-vue2"
+        :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#4FC08D]' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="@legacy-vue/compiler-sfc"
+            repository="CyanSalt/compiler-sfc"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="@legacy-vue/vite-plugin-vue2"
         icon="i-simple-icons:vite"
         description="A drop-in replacement for @vitejs/plugin-vue2 for Vue legacy versions (2.7.x)"
-        :ui="{ leadingIcon: 'text-[#9135FF]' }"
-      />
-      <NpmCard
-        name="@legacy-vue/vue-loader"
-        to="https://github.com/CyanSalt/vue-loader"
+        :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#9135FF]' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="@legacy-vue/vite-plugin-vue2"
+            repository="CyanSalt/vite-plugin-vue2"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="@legacy-vue/vue-loader"
         icon="i-simple-icons:webpack"
         description="A drop-in replacement for vue-loader for Vue legacy versions (2.7.x)"
-        :ui="{ leadingIcon: 'text-[#8DD6F9]' }"
-      />
-      <NpmCard
-        name="roughness"
+        :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#8DD6F9]' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="@legacy-vue/vue-loader"
+            repository="CyanSalt/vue-loader"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="roughness"
         description="A Vue component library with hand-drawn appearance"
+        :ui="{ footer: 'self-stretch' }"
+        spotlight
       >
         <template #leading>
           <UColorModeImage
@@ -213,15 +252,32 @@ useSeoMeta({
             class="size-5"
           />
         </template>
-      </NpmCard>
-      <NpmCard
-        name="vue-demarque"
+        <template #footer>
+          <ProjectCardActions
+            name="roughness"
+            repository="CyanSalt/roughness"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="vue-demarque"
         icon="i-simple-icons:markdown"
         description="Content renderer for Vue"
-      />
-      <NpmCard
-        name="vue-spinach"
+        :ui="{ footer: 'self-stretch' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="vue-demarque"
+            repository="CyanSalt/vue-demarque"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="vue-spinach"
         description="Transform Vue SFC between Option API and Composition API"
+        :ui="{ footer: 'self-stretch' }"
+        spotlight
       >
         <template #leading>
           <img
@@ -230,13 +286,27 @@ useSeoMeta({
             class="size-5"
           >
         </template>
-      </NpmCard>
-      <NpmCard
-        name="vue-typescript-schema"
+        <template #footer>
+          <ProjectCardActions
+            name="vue-spinach"
+            repository="CyanSalt/vue-spinach"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="vue-typescript-schema"
         icon="i-simple-icons:typescript"
         description="Generate JSON schema from Vue SFC with type annotations"
-        :ui="{ leadingIcon: 'text-[#3178C6]' }"
-      />
+        :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#3178C6]' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="vue-typescript-schema"
+            repository="CyanSalt/vue-typescript-schema"
+          />
+        </template>
+      </UPageCard>
     </UPageGrid>
   </UPageSection>
   <UPageSection
@@ -244,38 +314,90 @@ useSeoMeta({
     description="Sharing best practices for Vite that I’ve gathered from real-world projects."
   >
     <UPageGrid>
-      <NpmCard
-        name="vite-plugin-auto-preload"
+      <UPageCard
+        title="vite-plugin-auto-preload"
         icon="i-lucide:gauge"
         description="Vite plugin for adding preload resource hints in HTML"
-      />
-      <NpmCard
-        name="vite-plugin-html-sort-tags"
+        :ui="{ footer: 'self-stretch' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="vite-plugin-auto-preload"
+            repository="CyanSalt/vite-plugin-auto-preload"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="vite-plugin-html-sort-tags"
         icon="i-lucide:list-sort-ascending"
         description="Vite plugin for sorting head tags in HTML"
-      />
-      <NpmCard
-        name="vite-plugin-legacy-swc"
+        :ui="{ footer: 'self-stretch' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="vite-plugin-html-sort-tags"
+            repository="CyanSalt/vite-plugin-html-sort-tags"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="vite-plugin-legacy-swc"
         icon="i-simple-icons:swc"
         description="Provides legacy browsers support for the production build with SWC"
-        :ui="{ leadingIcon: 'text-[#F8C457]' }"
-      />
-      <NpmCard
-        name="vite-plugin-prefetch-chunk"
+        :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#F8C457]' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="vite-plugin-legacy-swc"
+            repository="CyanSalt/vite-plugin-legacy-swc"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="vite-plugin-prefetch-chunk"
         icon="i-lucide:gauge"
         description="Vite plugin for adding prefetch resource hints in HTML"
-      />
-      <NpmCard
-        name="vite-plugin-template-html"
-        to="https://github.com/includeios/vite-plugin-template-html"
+        :ui="{ footer: 'self-stretch' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="vite-plugin-prefetch-chunk"
+            repository="CyanSalt/vite-plugin-prefetch-chunk"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="vite-plugin-template-html"
         icon="i-lucide:code-xml"
         description="Plugin for vite to inject data into html and request proxy"
-      />
-      <NpmCard
-        name="vite-plugin-unused-code"
+        :ui="{ footer: 'self-stretch' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="vite-plugin-template-html"
+            repository="includeios/vite-plugin-template-html"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="vite-plugin-unused-code"
         icon="i-lucide:square-dashed-bottom-code"
         description="Vite/Rollup plugin to detect unused files and unused exports in used files"
-      />
+        :ui="{ footer: 'self-stretch' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="vite-plugin-unused-code"
+            repository="CyanSalt/vite-plugin-unused-code"
+          />
+        </template>
+      </UPageCard>
     </UPageGrid>
   </UPageSection>
   <UPageSection
@@ -283,42 +405,90 @@ useSeoMeta({
     description="Sometimes you may also have to use other build tools, such as Webpack."
   >
     <UPageGrid>
-      <NpmCard
-        name="babel-preset-omit-plugins"
+      <UPageCard
+        title="babel-preset-omit-plugins"
         icon="i-simple-icons:babel"
         description="Omit certain plugins from a Babel preset"
-        :ui="{ leadingIcon: 'text-[#F9DC3E]' }"
-      />
-      <NpmCard
-        name="module-federation-plugin"
+        :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#F9DC3E]' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="babel-preset-omit-plugins"
+            repository="CyanSalt/babel-preset-omit-plugins"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="module-federation-plugin"
         icon="i-simple-icons:webpack"
         description="Module federation for webpack@4"
-        :ui="{ leadingIcon: 'text-[#8DD6F9]' }"
-      />
-      <NpmCard
-        name="parallelize-webpack-unplugin"
+        :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#8DD6F9]' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="module-federation-plugin"
+            repository="CyanSalt/module-federation-plugin"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="parallelize-webpack-unplugin"
         icon="i-simple-icons:webpack"
         description="Use unplugin with thread-loader in webpack"
-        :ui="{ leadingIcon: 'text-[#8DD6F9]' }"
-      />
-      <NpmCard
-        name="postcss-transform-decl"
+        :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#8DD6F9]' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="parallelize-webpack-unplugin"
+            repository="CyanSalt/parallelize-webpack-unplugin"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="postcss-transform-decl"
         icon="i-simple-icons:postcss"
         description="Transform any declarations with custom rules"
-        :ui="{ leadingIcon: 'text-[#DD3A0A]' }"
-      />
-      <NpmCard
-        name="rolldown-plugin-module-replace"
+        :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#DD3A0A]' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="postcss-transform-decl"
+            repository="CyanSalt/postcss-transform-decl"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="rolldown-plugin-module-replace"
         icon="i-simple-icons:rolldown"
         description="Replace aliases for bundle dependencies"
-        :ui="{ leadingIcon: 'text-[#FF4100]' }"
-      />
-      <NpmCard
-        name="typescript-transform-aliases"
+        :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#FF4100]' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="rolldown-plugin-module-replace"
+            repository="CyanSalt/rolldown-plugin-module-replace"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="typescript-transform-aliases"
         icon="i-simple-icons:typescript"
         description="Transform aliases in TypeScript files"
-        :ui="{ leadingIcon: 'text-[#3178C6]' }"
-      />
+        :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#3178C6]' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="typescript-transform-aliases"
+            repository="CyanSalt/typescript-transform-aliases"
+          />
+        </template>
+      </UPageCard>
     </UPageGrid>
   </UPageSection>
   <UPageSection
@@ -326,43 +496,90 @@ useSeoMeta({
     description="Collections of opinionated rules."
   >
     <UPageGrid>
-      <NpmCard
-        name="@cyansalt/eslint-config"
-        to="https://github.com/CyanSalt/eslint-config"
+      <UPageCard
+        title="@cyansalt/eslint-config"
         icon="i-simple-icons:eslint"
         description="My ESLint configuration preset"
-        :ui="{ leadingIcon: 'text-[#4B32C3]' }"
-      />
-      <NpmCard
-        name="@cyansalt/stylelint-config"
-        to="https://github.com/CyanSalt/stylelint-config"
+        :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#4B32C3]' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="@cyansalt/eslint-config"
+            repository="CyanSalt/eslint-config"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="@cyansalt/stylelint-config"
         icon="i-simple-icons:stylelint"
         description="My Stylelint configuration preset"
-      />
-      <NpmCard
-        name="@cyansalt/tsconfig"
-        to="https://github.com/CyanSalt/tsconfig"
+        :ui="{ footer: 'self-stretch' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="@cyansalt/stylelint-config"
+            repository="CyanSalt/stylelint-config"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="@cyansalt/tsconfig"
         icon="i-simple-icons:typescript"
         description="My TypeScript configuration"
-        :ui="{ leadingIcon: 'text-[#3178C6]' }"
-      />
-      <NpmCard
-        name="eslint-plugin-galaxy"
+        :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#3178C6]' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="@cyansalt/tsconfig"
+            repository="CyanSalt/tsconfig"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="eslint-plugin-galaxy"
         icon="i-simple-icons:eslint"
         description="Various ESLint rules in one plugin"
-        :ui="{ leadingIcon: 'text-[#4B32C3]' }"
-      />
-      <NpmCard
-        name="stylelint-plugin-aurora"
+        :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#4B32C3]' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="eslint-plugin-galaxy"
+            repository="CyanSalt/eslint-plugin-galaxy"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="stylelint-plugin-aurora"
         icon="i-simple-icons:stylelint"
         description="Various Stylelint rules in one plugin"
-      />
-      <NpmCard
-        name="stylelint-test-rule-vitest"
+        :ui="{ footer: 'self-stretch' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="stylelint-plugin-aurora"
+            repository="CyanSalt/stylelint-plugin-aurora"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="stylelint-test-rule-vitest"
         icon="i-simple-icons:vitest"
         description="A Stylelint rule tester using Vitest"
-        :ui="{ leadingIcon: 'text-[#00FF74]' }"
-      />
+        :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#00FF74]' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="stylelint-test-rule-vitest"
+            repository="CyanSalt/stylelint-test-rule-vitest"
+          />
+        </template>
+      </UPageCard>
     </UPageGrid>
   </UPageSection>
   <UPageSection
@@ -371,30 +588,31 @@ useSeoMeta({
   >
     <UPageGrid>
       <UPageCard
-        to="https://github.com/CyanSalt/vscode-theme-porcelain"
-        target="_blank"
         icon="i-simple-icons:trae"
         title="vscode-theme-porcelain"
         description="Porcelain theme for VSCode"
+        :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#32F08C]' }"
         spotlight
-        :ui="{ leadingIcon: 'text-[#32F08C]' }"
       >
         <template #footer>
-          <ShieldsBadge
-            pathname="/open-vsx/v/cyansalt/vscode-theme-porcelain"
-            alt="Version"
+          <ProjectCardActions
+            repository="CyanSalt/vscode-theme-porcelain"
           />
         </template>
       </UPageCard>
       <UPageCard
-        to="https://github.com/CyanSalt/zed-theme-porcelain"
-        target="_blank"
         icon="i-simple-icons:zedindustries"
         title="zed-theme-porcelain"
         description="Porcelain theme for Zed"
+        :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#084CCF]' }"
         spotlight
-        :ui="{ leadingIcon: 'text-[#084CCF]' }"
-      />
+      >
+        <template #footer>
+          <ProjectCardActions
+            repository="CyanSalt/zed-theme-porcelain"
+          />
+        </template>
+      </UPageCard>
     </UPageGrid>
   </UPageSection>
   <UPageSection
@@ -402,25 +620,53 @@ useSeoMeta({
     description="I think they're useful. You could give them a try."
   >
     <UPageGrid>
-      <NpmCard
-        name="corner-smoothie"
+      <UPageCard
+        title="corner-smoothie"
         icon="i-lucide:square-round-corner"
         description="Create elements with Figma corner smoothing"
-      />
-      <NpmCard
-        name="croonjs"
-        to="https://github.com/CyanSalt/croon"
+        :ui="{ footer: 'self-stretch' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="corner-smoothie"
+            repository="CyanSalt/corner-smoothie"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="croonjs"
         icon="i-lucide:clef-treble"
         description="A toolkit for parsing and playing numbered musical notation"
-      />
-      <NpmCard
-        name="font-cloak"
+        :ui="{ footer: 'self-stretch' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="croonjs"
+            repository="CyanSalt/croon"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="font-cloak"
         icon="i-lucide:book-lock"
         description="Encrypt your data with random fonts"
-      />
-      <NpmCard
-        name="git9"
+        :ui="{ footer: 'self-stretch' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="font-cloak"
+            repository="CyanSalt/font-cloak"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="git9"
         description="Utilities for Git"
+        :ui="{ footer: 'self-stretch' }"
+        spotlight
       >
         <template #leading>
           <img
@@ -429,21 +675,46 @@ useSeoMeta({
             class="size-5"
           >
         </template>
-      </NpmCard>
-      <NpmCard
-        name="parseport"
+        <template #footer>
+          <ProjectCardActions
+            name="git9"
+            repository="CyanSalt/git9"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="parseport"
         icon="i-lucide:variable"
         description="Get static value from a JavaScript or TypeScript file"
-      />
-      <NpmCard
-        name="transchema"
+        :ui="{ footer: 'self-stretch' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="parseport"
+            repository="CyanSalt/parseport"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="transchema"
         icon="i-simple-icons:typescript"
         description="Transform JSON Schema definition into inline TypeScript type"
-        :ui="{ leadingIcon: 'text-[#3178C6]' }"
-      />
-      <NpmCard
-        name="whistle.try"
+        :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#3178C6]' }"
+        spotlight
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="transchema"
+            repository="CyanSalt/transchema"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="whistle.try"
         description="Provide fallback functionality for local rules of whistle"
+        :ui="{ footer: 'self-stretch' }"
+        spotlight
       >
         <template #leading>
           <img
@@ -452,7 +723,13 @@ useSeoMeta({
             class="size-5"
           >
         </template>
-      </NpmCard>
+        <template #footer>
+          <ProjectCardActions
+            name="whistle.try"
+            repository="CyanSalt/whistle.try"
+          />
+        </template>
+      </UPageCard>
     </UPageGrid>
   </UPageSection>
 </template>

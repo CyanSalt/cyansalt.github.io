@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import iconInvert from '../assets/icon-invert.svg'
-import icon from '../assets/icon.svg'
+import iconInvert from '~/assets/icon-invert.svg'
+import icon from '~/assets/icon.svg'
 </script>
 
 <template>

@@ -1,0 +1,63 @@
+<script lang="ts" setup>
+import { computed } from '#imports'
+
+const { name, repository, ai } = defineProps<{
+  name?: string,
+  repository?: string,
+  cask?: string,
+  ai?: 'none' | 'hint' | 'assist' | 'pair' | 'copilot' | 'auto',
+}>()
+
+const aiUI = computed(() => {
+  switch (ai) {
+    case 'hint':
+      return 'bg-lime-500/15 dark:bg-lime-400/15 text-lime-800 dark:text-lime-300'
+    case 'assist':
+      return 'bg-yellow-500/15 dark:bg-yellow-400/15 text-yellow-800 dark:text-yellow-300'
+    case 'pair':
+      return 'bg-orange-500/15 dark:bg-orange-400/15 text-orange-800 dark:text-orange-300'
+    case 'copilot':
+      return 'bg-red-500/15 dark:bg-red-400/15 text-red-800 dark:text-red-300'
+    case 'auto':
+      return 'bg-violet-500/15 dark:bg-violet-400/15 text-violet-800 dark:text-violet-300'
+    case 'none':
+      return 'bg-green-500/15 dark:bg-green-400/15 text-green-800 dark:text-green-300'
+    default:
+      return undefined
+  }
+})
+</script>
+
+<template>
+  <div class="flex flex-wrap items-center gap-2">
+    <UBadge
+      v-if="ai"
+      label="AI"
+      color="neutral"
+      variant="soft"
+      :class="aiUI"
+    />
+    <div class="ms-auto flex flex-wrap items-center justify-end gap-2">
+      <UButton
+        v-if="repository"
+        :to="`https://github.com/${repository}`"
+        target="_blank"
+        icon="i-simple-icons:github"
+        color="neutral"
+        variant="link"
+        size="sm"
+      />
+      <UButton
+        v-if="name"
+        :to="`https://www.npmjs.com/package/${name}`"
+        target="_blank"
+        icon="i-simple-icons:npm"
+        color="neutral"
+        variant="link"
+        class="hover:text-[#CB3837]"
+        size="sm"
+      />
+      <slot></slot>
+    </div>
+  </div>
+</template>

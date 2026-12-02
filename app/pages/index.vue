@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import AppButton from '../components/AppButton.vue'
 import { useSeoMeta } from '#app'
+import AppButton from '~/components/AppButton.vue'
 
 const description = 'A non-independent developer who is passionate about open-source projects'
 
@@ -36,7 +36,7 @@ useSeoMeta({
     </template>
     <template #headline>
       <img
-        src="../assets/avatar.png"
+        src="~/assets/avatar.png"
         alt="CyanSalt"
         class="mx-auto size-32 rounded-full hover:scale-103 transition-transform duration-300 ease-in-out"
       >
