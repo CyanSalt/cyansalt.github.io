@@ -2,11 +2,12 @@
 import { useClipboard } from '@vueuse/core'
 import { computed } from '#imports'
 
-const { name, url, repository, cask, ai } = defineProps<{
+const { name, url, repository, cask, vsMarketplaceItem, ai } = defineProps<{
   name?: string,
   url?: string,
   repository?: string,
   cask?: string,
+  vsMarketplaceItem?: string,
   ai?: 'none' | 'hint' | 'assist' | 'pair' | 'copilot' | 'auto',
 }>()
 
@@ -46,6 +47,15 @@ const { copy, copied } = useClipboard()
         v-if="url"
         :to="url"
         icon="i-lucide:globe"
+        color="neutral"
+        variant="link"
+        size="sm"
+      />
+      <UButton
+        v-if="vsMarketplaceItem"
+        :to="`https://marketplace.visualstudio.com/items?itemName=${vsMarketplaceItem}`"
+        target="_blank"
+        icon="i-lucide:shopping-bag"
         color="neutral"
         variant="link"
         size="sm"

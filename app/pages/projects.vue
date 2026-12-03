@@ -608,6 +608,7 @@ useSeoMeta({
         <template #footer>
           <ProjectCardActions
             repository="CyanSalt/vscode-theme-porcelain"
+            vs-marketplace-item="cyansalt.vscode-theme-porcelain"
           />
         </template>
       </UPageCard>
