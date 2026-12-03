@@ -7,9 +7,7 @@ import AppHeader from '~/components/AppHeader.vue'
   <NuxtLoadingIndicator :color="false" class="!bg-primary" />
   <UApp>
     <AppHeader />
-    <UMain>
-      <slot></slot>
-    </UMain>
+    <slot></slot>
     <AppFooter />
   </UApp>
 </template>

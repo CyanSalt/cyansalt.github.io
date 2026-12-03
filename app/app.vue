@@ -26,6 +26,15 @@ if (import.meta.server) {
 
 <template>
   <NuxtLayout>
-    <NuxtPage />
+    <NuxtPage v-slot="{ Component }">
+      <UMain
+        class="
+          transition-[translate,opacity] ease-out duration-300
+          starting:translate-y-8 starting:opacity-0
+        "
+      >
+        <component :is="Component" />
+      </UMain>
+    </NuxtPage>
   </NuxtLayout>
 </template>
