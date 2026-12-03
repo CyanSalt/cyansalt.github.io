@@ -3,9 +3,10 @@ import Giscus from '@giscus/vue'
 import { computed, createError, fromSQLDatetime, queryCollection, queryCollectionItemSurroundings, useAsyncData, useColorMode, useHead, useRoute } from '#imports'
 import darkThemeCSS from '~/assets/giscus-dark.css?raw'
 import lightThemeCSS from '~/assets/giscus-light.css?raw'
+import giscusCSS from '~/assets/giscus.css?raw'
 
-const lightTheme = `data:text/css;charset=utf-8,${encodeURIComponent(lightThemeCSS)}`
-const darkTheme = `data:text/css;charset=utf-8,${encodeURIComponent(darkThemeCSS)}`
+const lightTheme = `data:text/css;charset=utf-8,${encodeURIComponent(lightThemeCSS + giscusCSS)}`
+const darkTheme = `data:text/css;charset=utf-8,${encodeURIComponent(darkThemeCSS + giscusCSS)}`
 
 const colorMode = useColorMode()
 

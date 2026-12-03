@@ -1,0 +1,100 @@
+.gsc-comment-box:not(.gsc-comment-box-is-reply) {
+  border: 0;
+}
+.gsc-comment-box-is-reply {
+  padding-block-start: 0;
+  padding-block-end: calc(var(--spacing) * 4);
+  padding-inline: calc(var(--spacing) * 4);
+}
+.gsc-comment-box-write,
+.gsc-comment-box-preview {
+  border-radius: calc(var(--ui-radius) * 2);
+}
+.gsc-comment-box-write:focus-within {
+  border-color: transparent;
+  box-shadow: none;
+  outline: 2px solid var(--color-accent-fg);
+  outline-offset: -2px;
+}
+.gsc-comment-box-preview {
+  border: none;
+}
+.gsc-comment-box-main {
+  margin: calc(var(--spacing) * 3) 0;
+}
+.gsc-comment-box-tabs {
+  border: none;
+  background-color: transparent;
+}
+.gsc-comment-box-tabs > :first-child {
+  margin: 0 !important;
+}
+.gsc-comment-box-tabs button {
+  padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2.5);
+  border: none;
+  border-radius: calc(var(--ui-radius) * 1.5);
+}
+.gsc-comment-box-tabs button:hover,
+.gsc-comment-box-tabs button.color-bg-canvas {
+  background-color: var(--ui-bg-elevated);
+  color: var(--ui-text-highlighted);
+}
+.gsc-comment-header {
+  padding-block-start: calc(var(--spacing) * 4);
+  padding-inline: calc(var(--spacing) * 4);
+}
+.gsc-comment-content {
+  padding: calc(var(--spacing) * 4);
+}
+.gsc-comment-box-md-toolbar {
+  margin: 0;
+}
+.gsc-comment-box-textarea {
+  padding: calc(var(--spacing) * 3);
+  border-radius: calc(var(--ui-radius) * 2);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.gsc-comment-box-textarea-extras {
+  border-end-end-radius: calc(var(--ui-radius) * 2);
+  border-end-start-radius: calc(var(--ui-radius) * 2);
+}
+.input-contrast:focus + .gsc-comment-box-textarea-extras {
+  background-color: var(--color-canvas-default, var(--color-input-bg));
+}
+.gsc-comment-box-bottom {
+  margin-block: calc(var(--spacing) * 2);
+  margin-inline: 0;
+}
+.gsc-reply-box {
+  padding-block-start: 0;
+  padding-block-end: calc(var(--spacing) * 4);
+  padding-inline: calc(var(--spacing) * 4);
+  border-top-color: transparent;
+  border-end-end-radius: calc(var(--ui-radius) * 2);
+  border-end-start-radius: calc(var(--ui-radius) * 2);
+  background-color: transparent;
+}
+.gsc-comment > div {
+  border-radius: calc(var(--ui-radius) * 2) !important;
+}
+.gsc-reply-box > button {
+  border-radius: calc(var(--ui-radius) * 1.5) !important;
+  padding-block: calc(var(--spacing) * 1.5) !important;
+  padding-inline: calc(var(--spacing) * 2.5) !important;
+}
+.gsc-comment-box-buttons > .btn {
+  margin-inline-start: calc(var(--spacing) * 2) !important;
+  border-radius: calc(var(--ui-radius) * 1.5) !important;
+  padding-block: calc(var(--spacing) * 1.5) !important;
+  padding-inline: calc(var(--spacing) * 2.5) !important;
+}
+.gsc-comment-footer {
+  margin-block-end: calc(var(--spacing) * 4);
+}
+.gsc-comment-reactions {
+  margin-inline-start: calc(var(--spacing) * 4);
+}
+.gsc-comment-replies-count {
+  margin-inline-end: calc(var(--spacing) * 4);
+}
