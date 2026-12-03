@@ -9,6 +9,12 @@ export default defineAppConfig({
       a: {
         base: 'wrap-anywhere text-highlighted border-accented hover:text-primary',
       },
+      blockquote: {
+        base: 'text-muted',
+      },
+      p: {
+        base: 'text-wrap',
+      },
       h2: {
         slots: {
           base: 'mt-6 pt-6 border-t border-default',
@@ -21,9 +27,6 @@ export default defineAppConfig({
             false: 'mx-auto w-auto max-w-[80%]',
           },
         },
-      },
-      blockquote: {
-        base: 'text-muted',
       },
     },
   },
