@@ -36,7 +36,7 @@ useSeoMeta({
     title="Cross-platform Apps"
     description="I like Electron, even though many people don't."
     orientation="horizontal"
-    :ui="{ container: 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' }"
+    :ui="{ container: 'lg:grid-cols-[1fr_2fr]' }"
   >
     <UPageGrid class="md:grid-cols-3 lg:grid-cols-2">
       <UPageCard
@@ -105,7 +105,7 @@ useSeoMeta({
     title="Websites"
     description="The true essence of the internet is that you can access anything, anytime, anywhere."
     orientation="horizontal"
-    :ui="{ container: 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' }"
+    :ui="{ container: 'lg:grid-cols-[1fr_2fr]' }"
   >
     <UPageGrid class="md:grid-cols-3 lg:grid-cols-2">
       <UPageCard
@@ -129,7 +129,7 @@ useSeoMeta({
     title="Working with AI"
     description="These infrastructure components help you make better use of LLM and Harness."
     orientation="horizontal"
-    :ui="{ container: 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' }"
+    :ui="{ container: 'lg:grid-cols-[1fr_2fr]' }"
   >
     <UPageGrid class="md:grid-cols-3 lg:grid-cols-2">
       <UPageCard
@@ -195,7 +195,7 @@ useSeoMeta({
     title="Vue Ecosystem"
     description="Vue is my preferred front-end framework."
     orientation="horizontal"
-    :ui="{ container: 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' }"
+    :ui="{ container: 'lg:grid-cols-[1fr_2fr]' }"
   >
     <UPageGrid class="md:grid-cols-3 lg:grid-cols-2">
       <UPageCard
@@ -316,7 +316,7 @@ useSeoMeta({
     title="Vite Ecosystem"
     description="Sharing best practices for Vite that I’ve gathered from real-world projects."
     orientation="horizontal"
-    :ui="{ container: 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' }"
+    :ui="{ container: 'lg:grid-cols-[1fr_2fr]' }"
   >
     <UPageGrid class="md:grid-cols-3 lg:grid-cols-2">
       <UPageCard
@@ -409,7 +409,7 @@ useSeoMeta({
     title="Other Build Tools"
     description="Sometimes you may also have to use other build tools, such as Webpack."
     orientation="horizontal"
-    :ui="{ container: 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' }"
+    :ui="{ container: 'lg:grid-cols-[1fr_2fr]' }"
   >
     <UPageGrid class="md:grid-cols-3 lg:grid-cols-2">
       <UPageCard
@@ -502,7 +502,7 @@ useSeoMeta({
     title="Linter"
     description="Collections of opinionated rules."
     orientation="horizontal"
-    :ui="{ container: 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' }"
+    :ui="{ container: 'lg:grid-cols-[1fr_2fr]' }"
   >
     <UPageGrid class="md:grid-cols-3 lg:grid-cols-2">
       <UPageCard
@@ -595,7 +595,7 @@ useSeoMeta({
     title="Editor Themes"
     description="Color scheme is the most important feature of a code editor."
     orientation="horizontal"
-    :ui="{ container: 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' }"
+    :ui="{ container: 'lg:grid-cols-[1fr_2fr]' }"
   >
     <UPageGrid class="md:grid-cols-3 lg:grid-cols-2">
       <UPageCard
@@ -630,7 +630,7 @@ useSeoMeta({
     title="Others"
     description="I think they're useful. You could give them a try."
     orientation="horizontal"
-    :ui="{ container: 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' }"
+    :ui="{ container: 'lg:grid-cols-[1fr_2fr]' }"
   >
     <UPageGrid class="md:grid-cols-3 lg:grid-cols-2">
       <UPageCard

@@ -55,10 +55,10 @@ useHead(() => ({
           ? 'lg:grid-cols-[minmax(10rem,1fr)_minmax(0,50rem)_minmax(0,1fr)]'
           : 'lg:grid-cols-[minmax(0,1fr)_minmax(0,50rem)_minmax(0,1fr)]',
         center: 'lg:col-span-1 lg:col-start-2 lg:px-8',
-        right: 'lg:col-span-1 lg:col-start-1 lg:row-start-1 lg:me-0 lg:w-full lg:max-w-64 lg:self-start lg:justify-self-end',
+        right: 'lg:col-span-1 lg:row-start-1 lg:me-0 lg:max-w-64',
       }"
     >
-      <UPageBody>
+      <UPageBody as="article">
         <UPageHeader :title="post.title" class="border-none mb-0" />
         <ContentRenderer :value="post" class="prose" />
         <p class="text-dimmed text-sm">
@@ -69,7 +69,14 @@ useHead(() => ({
             time-style="short"
           />
         </p>
-        <UContentSurround :surround="surround" />
+        <UContentSurround
+          :surround="surround"
+          :ui="{
+            link: 'border-0 px-3 py-4',
+            linkLeading: 'p-0 bg-transparent group-hover:bg-transparent ring-0 group-hover:ring-0',
+            linkLeadingIcon: 'text-muted group-hover:text-highlighted',
+          }"
+        />
         <Giscus
           repo="CyanSalt/cyansalt.github.io"
           repo-id="MDEwOlJlcG9zaXRvcnk3MDU0ODA1NA=="
@@ -86,10 +93,9 @@ useHead(() => ({
       <template v-if="tocLinks.length" #right>
         <UContentToc
           :links="tocLinks"
-          class="top-[calc(var(--ui-header-height)+8*var(--spacing))]"
+          color="neutral"
           :ui="{
-            container: 'lg:pt-[calc((8+5-1.5)*var(--spacing))]',
-            trigger: 'lg:mt-[-0.5lh]',
+            container: 'lg:pt-[calc((8+8+5-1.5)*var(--spacing))]',
           }"
         >
           <UIcon name="i-lucide:text-align-start" class="size-5 align-middle" />

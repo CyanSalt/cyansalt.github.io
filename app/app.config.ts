@@ -7,7 +7,7 @@ export default defineAppConfig({
     },
     prose: {
       a: {
-        base: 'wrap-anywhere',
+        base: 'wrap-anywhere text-highlighted border-accented hover:text-primary',
       },
       h2: {
         slots: {

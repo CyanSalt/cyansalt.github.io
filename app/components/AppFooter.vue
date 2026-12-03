@@ -5,7 +5,7 @@ function backToTop() {
 </script>
 
 <template>
-  <UFooter class="py-4" :ui="{ left: 'mt-6', center: 'mt-6' }">
+  <UFooter class="py-4">
     <template #left>
       <p class="text-muted text-sm">
         <ULink href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC-BY 4.0</ULink> © {{ new Date().getFullYear() }}</p>

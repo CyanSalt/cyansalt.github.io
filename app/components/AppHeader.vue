@@ -24,7 +24,7 @@ import icon from '~/assets/icon.svg'
         label="Blog"
         variant="link"
         color="neutral"
-        active-color="primary"
+        active-class="text-highlighted!"
         class="text-base font-normal"
       />
       <UButton
@@ -32,7 +32,7 @@ import icon from '~/assets/icon.svg'
         label="Projects"
         variant="link"
         color="neutral"
-        active-color="primary"
+        active-class="text-highlighted!"
         class="text-base font-normal"
       />
       <USeparator orientation="vertical" class="mx-2 h-4" />
