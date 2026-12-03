@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { useSeoMeta } from '#app'
+import AppAura from '~/components/AppAura.vue'
 import AppButton from '~/components/AppButton.vue'
 
 const description = 'A non-independent developer who is passionate about open-source projects'
@@ -10,7 +11,6 @@ useSeoMeta({
 </script>
 
 <template>
-  <!-- eslint-disable vue/max-len -->
   <UPageHero
     title="Sun Xiaoran"
     :description="description"
@@ -22,17 +22,7 @@ useSeoMeta({
     }"
   >
     <template #top>
-      <div
-        aria-hidden="true"
-        class="
-          absolute -z-1 top-1/2 left-1/2 pointer-events-none
-          w-[min(60em,120vw)] h-[min(60em,120vw)]
-          -translate-x-1/2 -translate-y-1/2 blur-xl
-          bg-[image:radial-gradient(at_30%_35%,oklch(from_var(--color-indigo-300)_l_c_h/30%),transparent_40%),radial-gradient(at_70%_35%,oklch(from_var(--color-orange-300)_l_c_h/30%),transparent_40%),radial-gradient(at_70%_65%,oklch(from_var(--color-violet-300)_l_c_h/30%),transparent_40%),radial-gradient(at_30%_65%,oklch(from_var(--color-cyan-300)_l_c_h/30%),transparent_40%)]
-          mask-[radial-gradient(ellipse_closest-side,black_25%,transparent)]
-          animate-spin [animation-duration:10s] linear
-        "
-      ></div>
+      <AppAura class="size-[min(60em,120vw)]" />
     </template>
     <template #headline>
       <img
@@ -56,5 +46,4 @@ useSeoMeta({
       />
     </template>
   </UPageHero>
-  <!-- eslint-enable vue/max-len -->
 </template>

@@ -1,5 +1,7 @@
 <script lang="ts" setup>
 import { useSeoMeta } from '#imports'
+import AppAura from '~/components/AppAura.vue'
+import AppButton from '~/components/AppButton.vue'
 import ProjectCardActions from '~/components/projects/ProjectCardActions.vue'
 
 const title = 'My Projects'
@@ -15,30 +17,33 @@ useSeoMeta({
   <UPageHero
     :title="title"
     :description="description"
-    variant="naked"
+    :ui="{ root: 'overflow-hidden' }"
   >
+    <template #top>
+      <AppAura class="size-[min(30em,90vw)]" />
+    </template>
     <template #links>
-      <UButton
+      <AppButton
         to="https://github.com/CyanSalt"
         target="_blank"
+        rel="noopener noreferrer"
         label="Oh Toodles!"
         icon="i-simple-icons:github"
-        color="neutral"
-        size="xl"
-        class="px-6 py-3 text-xl rounded-full"
       />
     </template>
   </UPageHero>
   <UPageSection
     title="Cross-platform Apps"
     description="I like Electron, even though many people don't."
+    orientation="horizontal"
+    :ui="{ container: 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' }"
   >
-    <UPageGrid>
+    <UPageGrid class="md:grid-cols-3 lg:grid-cols-2">
       <UPageCard
         title="Commas"
         description="A hackable, pluggable terminal, and also a command runner"
+        variant="naked"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
       >
         <template #leading>
           <img
@@ -57,8 +62,8 @@ useSeoMeta({
       <UPageCard
         title="Lyrically"
         description="Music player inspired by Lyric Speaker"
+        variant="naked"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
       >
         <template #leading>
           <img
@@ -77,8 +82,8 @@ useSeoMeta({
       <UPageCard
         title="強風オールバック"
         description="Cross-platform remaster of PowerfulWindSlickedBackHair"
+        variant="naked"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
       >
         <template #leading>
           <img
@@ -99,14 +104,16 @@ useSeoMeta({
   <UPageSection
     title="Websites"
     description="The true essence of the internet is that you can access anything, anytime, anywhere."
+    orientation="horizontal"
+    :ui="{ container: 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' }"
   >
-    <UPageGrid>
+    <UPageGrid class="md:grid-cols-3 lg:grid-cols-2">
       <UPageCard
         icon="i-lucide:bug"
         title="BUGTI"
         description="Programmer personality test about the trade-offs behind your coding decisions"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
+        variant="naked"
       >
         <template #footer>
           <ProjectCardActions
@@ -121,14 +128,16 @@ useSeoMeta({
   <UPageSection
     title="Working with AI"
     description="These infrastructure components help you make better use of LLM and Harness."
+    orientation="horizontal"
+    :ui="{ container: 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' }"
   >
-    <UPageGrid>
+    <UPageGrid class="md:grid-cols-3 lg:grid-cols-2">
       <UPageCard
         icon="i-simple-icons:agentskills"
         title="cyansalt/skills"
         description="My agent skills"
+        variant="naked"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -141,8 +150,8 @@ useSeoMeta({
         icon="i-simple-icons:deepseek"
         title="cyansalt/dsh-plugins"
         description="My DeepSeek Harness (DSH) plugins"
+        variant="naked"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -155,8 +164,8 @@ useSeoMeta({
         title="decision-pony"
         icon="i-lucide:chess-knight"
         description="OpenAI Decisions API and TypeSafe API (Jev) polyfill with conversational LLM protocols"
+        variant="naked"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -170,8 +179,8 @@ useSeoMeta({
         title="openai-ollama"
         icon="i-simple-icons:ollama"
         description="Create a local Ollama proxy service for the OpenAI compatible backend"
+        variant="naked"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -185,14 +194,16 @@ useSeoMeta({
   <UPageSection
     title="Vue Ecosystem"
     description="Vue is my preferred front-end framework."
+    orientation="horizontal"
+    :ui="{ container: 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' }"
   >
-    <UPageGrid>
+    <UPageGrid class="md:grid-cols-3 lg:grid-cols-2">
       <UPageCard
         title="@legacy-vue/compiler-sfc"
         icon="i-simple-icons:vuedotjs"
         description="A drop-in replacement for @vue/compiler-sfc for Vue legacy versions (2.7.x)"
+        variant="naked"
         :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#4FC08D]' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -205,8 +216,8 @@ useSeoMeta({
         title="@legacy-vue/vite-plugin-vue2"
         icon="i-simple-icons:vite"
         description="A drop-in replacement for @vitejs/plugin-vue2 for Vue legacy versions (2.7.x)"
+        variant="naked"
         :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#9135FF]' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -219,8 +230,8 @@ useSeoMeta({
         title="@legacy-vue/vue-loader"
         icon="i-simple-icons:webpack"
         description="A drop-in replacement for vue-loader for Vue legacy versions (2.7.x)"
+        variant="naked"
         :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#8DD6F9]' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -232,8 +243,8 @@ useSeoMeta({
       <UPageCard
         title="roughness"
         description="A Vue component library with hand-drawn appearance"
+        variant="naked"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
       >
         <template #leading>
           <UColorModeImage
@@ -255,8 +266,8 @@ useSeoMeta({
         title="vue-demarque"
         icon="i-simple-icons:markdown"
         description="Content renderer for Vue"
+        variant="naked"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -268,8 +279,8 @@ useSeoMeta({
       <UPageCard
         title="vue-spinach"
         description="Transform Vue SFC between Option API and Composition API"
+        variant="naked"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
       >
         <template #leading>
           <img
@@ -289,8 +300,8 @@ useSeoMeta({
         title="vue-typescript-schema"
         icon="i-simple-icons:typescript"
         description="Generate JSON schema from Vue SFC with type annotations"
+        variant="naked"
         :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#3178C6]' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -304,14 +315,16 @@ useSeoMeta({
   <UPageSection
     title="Vite Ecosystem"
     description="Sharing best practices for Vite that I’ve gathered from real-world projects."
+    orientation="horizontal"
+    :ui="{ container: 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' }"
   >
-    <UPageGrid>
+    <UPageGrid class="md:grid-cols-3 lg:grid-cols-2">
       <UPageCard
         title="vite-plugin-auto-preload"
         icon="i-lucide:gauge"
         description="Vite plugin for adding preload resource hints in HTML"
+        variant="naked"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -324,8 +337,8 @@ useSeoMeta({
         title="vite-plugin-html-sort-tags"
         icon="i-lucide:list-sort-ascending"
         description="Vite plugin for sorting head tags in HTML"
+        variant="naked"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -338,8 +351,8 @@ useSeoMeta({
         title="vite-plugin-legacy-swc"
         icon="i-simple-icons:swc"
         description="Provides legacy browsers support for the production build with SWC"
+        variant="naked"
         :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#F8C457]' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -352,8 +365,8 @@ useSeoMeta({
         title="vite-plugin-prefetch-chunk"
         icon="i-lucide:gauge"
         description="Vite plugin for adding prefetch resource hints in HTML"
+        variant="naked"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -366,8 +379,8 @@ useSeoMeta({
         title="vite-plugin-template-html"
         icon="i-lucide:code-xml"
         description="Plugin for vite to inject data into html and request proxy"
+        variant="naked"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -380,8 +393,8 @@ useSeoMeta({
         title="vite-plugin-unused-code"
         icon="i-lucide:square-dashed-bottom-code"
         description="Vite/Rollup plugin to detect unused files and unused exports in used files"
+        variant="naked"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -395,14 +408,16 @@ useSeoMeta({
   <UPageSection
     title="Other Build Tools"
     description="Sometimes you may also have to use other build tools, such as Webpack."
+    orientation="horizontal"
+    :ui="{ container: 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' }"
   >
-    <UPageGrid>
+    <UPageGrid class="md:grid-cols-3 lg:grid-cols-2">
       <UPageCard
         title="babel-preset-omit-plugins"
         icon="i-simple-icons:babel"
         description="Omit certain plugins from a Babel preset"
+        variant="naked"
         :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#F9DC3E]' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -415,8 +430,8 @@ useSeoMeta({
         title="module-federation-plugin"
         icon="i-simple-icons:webpack"
         description="Module federation for webpack@4"
+        variant="naked"
         :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#8DD6F9]' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -429,8 +444,8 @@ useSeoMeta({
         title="parallelize-webpack-unplugin"
         icon="i-simple-icons:webpack"
         description="Use unplugin with thread-loader in webpack"
+        variant="naked"
         :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#8DD6F9]' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -443,8 +458,8 @@ useSeoMeta({
         title="postcss-transform-decl"
         icon="i-simple-icons:postcss"
         description="Transform any declarations with custom rules"
+        variant="naked"
         :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#DD3A0A]' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -457,8 +472,8 @@ useSeoMeta({
         title="rolldown-plugin-module-replace"
         icon="i-simple-icons:rolldown"
         description="Replace aliases for bundle dependencies"
+        variant="naked"
         :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#FF4100]' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -471,8 +486,8 @@ useSeoMeta({
         title="typescript-transform-aliases"
         icon="i-simple-icons:typescript"
         description="Transform aliases in TypeScript files"
+        variant="naked"
         :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#3178C6]' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -486,14 +501,16 @@ useSeoMeta({
   <UPageSection
     title="Linter"
     description="Collections of opinionated rules."
+    orientation="horizontal"
+    :ui="{ container: 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' }"
   >
-    <UPageGrid>
+    <UPageGrid class="md:grid-cols-3 lg:grid-cols-2">
       <UPageCard
         title="@cyansalt/eslint-config"
         icon="i-simple-icons:eslint"
         description="My ESLint configuration preset"
+        variant="naked"
         :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#4B32C3]' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -506,8 +523,8 @@ useSeoMeta({
         title="@cyansalt/stylelint-config"
         icon="i-simple-icons:stylelint"
         description="My Stylelint configuration preset"
+        variant="naked"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -520,8 +537,8 @@ useSeoMeta({
         title="@cyansalt/tsconfig"
         icon="i-simple-icons:typescript"
         description="My TypeScript configuration"
+        variant="naked"
         :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#3178C6]' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -534,8 +551,8 @@ useSeoMeta({
         title="eslint-plugin-galaxy"
         icon="i-simple-icons:eslint"
         description="Various ESLint rules in one plugin"
+        variant="naked"
         :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#4B32C3]' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -548,8 +565,8 @@ useSeoMeta({
         title="stylelint-plugin-aurora"
         icon="i-simple-icons:stylelint"
         description="Various Stylelint rules in one plugin"
+        variant="naked"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -562,8 +579,8 @@ useSeoMeta({
         title="stylelint-test-rule-vitest"
         icon="i-simple-icons:vitest"
         description="A Stylelint rule tester using Vitest"
+        variant="naked"
         :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#00FF74]' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -577,14 +594,16 @@ useSeoMeta({
   <UPageSection
     title="Editor Themes"
     description="Color scheme is the most important feature of a code editor."
+    orientation="horizontal"
+    :ui="{ container: 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' }"
   >
-    <UPageGrid>
+    <UPageGrid class="md:grid-cols-3 lg:grid-cols-2">
       <UPageCard
         icon="i-simple-icons:trae"
         title="vscode-theme-porcelain"
         description="Porcelain theme for VSCode"
+        variant="naked"
         :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#32F08C]' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -596,8 +615,8 @@ useSeoMeta({
         icon="i-simple-icons:zedindustries"
         title="zed-theme-porcelain"
         description="Porcelain theme for Zed"
+        variant="naked"
         :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#084CCF]' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -610,14 +629,16 @@ useSeoMeta({
   <UPageSection
     title="Others"
     description="I think they're useful. You could give them a try."
+    orientation="horizontal"
+    :ui="{ container: 'lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]' }"
   >
-    <UPageGrid>
+    <UPageGrid class="md:grid-cols-3 lg:grid-cols-2">
       <UPageCard
         title="corner-smoothie"
         icon="i-lucide:square-round-corner"
         description="Create elements with Figma corner smoothing"
+        variant="naked"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -630,8 +651,8 @@ useSeoMeta({
         title="croonjs"
         icon="i-lucide:clef-treble"
         description="A toolkit for parsing and playing numbered musical notation"
+        variant="naked"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -644,8 +665,8 @@ useSeoMeta({
         title="font-cloak"
         icon="i-lucide:book-lock"
         description="Encrypt your data with random fonts"
+        variant="naked"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -657,8 +678,8 @@ useSeoMeta({
       <UPageCard
         title="git9"
         description="Utilities for Git"
+        variant="naked"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
       >
         <template #leading>
           <img
@@ -678,8 +699,8 @@ useSeoMeta({
         title="parseport"
         icon="i-lucide:variable"
         description="Get static value from a JavaScript or TypeScript file"
+        variant="naked"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -692,8 +713,8 @@ useSeoMeta({
         title="transchema"
         icon="i-simple-icons:typescript"
         description="Transform JSON Schema definition into inline TypeScript type"
+        variant="naked"
         :ui="{ footer: 'self-stretch', leadingIcon: 'text-[#3178C6]' }"
-        spotlight
       >
         <template #footer>
           <ProjectCardActions
@@ -705,8 +726,8 @@ useSeoMeta({
       <UPageCard
         title="whistle.try"
         description="Provide fallback functionality for local rules of whistle"
+        variant="naked"
         :ui="{ footer: 'self-stretch' }"
-        spotlight
       >
         <template #leading>
           <img
