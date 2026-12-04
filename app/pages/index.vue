@@ -28,7 +28,10 @@ useSeoMeta({
       <img
         src="~/assets/avatar.png"
         alt="CyanSalt"
-        class="mx-auto size-32 rounded-full hover:scale-103 transition-transform duration-300 ease-in-out"
+        class="
+          mx-auto size-32 rounded-full
+          transition-transform duration-300 ease-in-out motion-safe:hover:scale-103
+        "
       >
     </template>
     <template #links>

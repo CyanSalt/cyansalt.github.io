@@ -30,7 +30,7 @@ if (import.meta.server) {
       <UMain
         class="
           transition-[translate,opacity] ease-out duration-300
-          starting:translate-y-8 starting:opacity-0
+          motion-safe:starting:translate-y-8 motion-safe:starting:opacity-0
         "
       >
         <component :is="Component" />
