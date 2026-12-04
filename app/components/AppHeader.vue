@@ -4,7 +4,7 @@ import icon from '~/assets/icon.svg'
 </script>
 
 <template>
-  <UHeader title="" class="border-none" :toggle="false">
+  <UHeader title="CyanSalt" class="border-none" :toggle="false">
     <template #title>
       <span class="flex items-center gap-2">
         <UColorModeImage

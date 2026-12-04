@@ -12,6 +12,7 @@ function backToTop() {
     </template>
     <template #right>
       <UButton
+        aria-label="Back to top"
         icon="i-lucide:arrow-up"
         variant="link"
         color="neutral"

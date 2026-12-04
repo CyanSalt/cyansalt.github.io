@@ -46,6 +46,7 @@ const { copy, copied } = useClipboard()
       <UButton
         v-if="url"
         :to="url"
+        aria-label="Website"
         icon="i-lucide:globe"
         color="neutral"
         variant="link"
@@ -55,6 +56,7 @@ const { copy, copied } = useClipboard()
         v-if="vsMarketplaceItem"
         :to="`https://marketplace.visualstudio.com/items?itemName=${vsMarketplaceItem}`"
         target="_blank"
+        aria-label="Visual Studio Marketplace"
         icon="i-lucide:shopping-bag"
         color="neutral"
         variant="link"
@@ -64,6 +66,7 @@ const { copy, copied } = useClipboard()
         v-if="repository"
         :to="`https://github.com/${repository}`"
         target="_blank"
+        aria-label="GitHub"
         icon="i-simple-icons:github"
         color="neutral"
         variant="link"
@@ -73,6 +76,7 @@ const { copy, copied } = useClipboard()
         v-if="name"
         :to="`https://www.npmjs.com/package/${name}`"
         target="_blank"
+        aria-label="NPM"
         icon="i-simple-icons:npm"
         color="neutral"
         variant="link"
@@ -81,7 +85,7 @@ const { copy, copied } = useClipboard()
       />
       <UButton
         v-if="cask"
-        type="button"
+        aria-label="Copy install command"
         :icon="copied ? 'i-lucide:copy-check' : 'i-lucide:terminal'"
         :color="copied ? 'success' : 'neutral'"
         variant="link"

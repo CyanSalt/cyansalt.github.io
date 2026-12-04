@@ -63,7 +63,7 @@ useHead(() => ({
         <UPageHeader :title="post.title" class="border-none mb-0" />
         <ContentRenderer :value="post" class="prose" />
         <p class="text-dimmed text-sm">
-          创作于
+          Created on
           <NuxtTime
             :datetime="post.createdAt"
             date-style="long"
