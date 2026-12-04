@@ -13,6 +13,11 @@ export default defineNuxtConfig({
     '/': { prerender: true },
   },
   compatibilityDate: '2026-06-30',
+  fonts: {
+    families: [
+      { name: 'Outfit', provider: 'npm', global: true, preload: true },
+    ],
+  },
   icon: {
     provider: 'none',
     clientBundle: {
