@@ -73,6 +73,8 @@ createdAt: 2026-12-01T07:39:57Z
 
 当然实际操作时还有很多种可以参考的方式。可以看到，我们实际上已经有了一种验证通用工作效果的方式的雏形。
 
+> 基于此处的思路，我创建了 [create-evaluated-skill](https://github.com/CyanSalt/skills/blob/main/skills/create-evaluated-skill/SKILL.md)，欢迎大家试用。
+
 ## 重新设计工作方式
 
 去年我在 [一个前端工程师学习使用了 AI 编码工具，这是他的大脑发生的变化](/posts/after-using-ai-coding-tools) 阐述过一个观点：未来的架构设计会从 DX（Developer eXperience）转向 AIX（AI eXperience）。现在我认为，我们可以将这个观点从架构设计扩展到任何一种工作方式中。当然，受到我的工作视角限制，下文依然以**研发场景**为例。

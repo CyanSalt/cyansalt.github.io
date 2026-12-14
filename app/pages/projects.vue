@@ -663,6 +663,20 @@ useSeoMeta({
         </template>
       </UPageCard>
       <UPageCard
+        title="extract-svg-icons"
+        icon="i-lucide:feather"
+        description="Extract SVG icons from IconPark or iconfont projects"
+        variant="naked"
+        :ui="{ footer: 'self-stretch' }"
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="extract-svg-icons"
+            repository="CyanSalt/extract-svg-icons"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
         title="font-cloak"
         icon="i-lucide:book-lock"
         description="Encrypt your data with random fonts"
@@ -673,6 +687,20 @@ useSeoMeta({
           <ProjectCardActions
             name="font-cloak"
             repository="CyanSalt/font-cloak"
+          />
+        </template>
+      </UPageCard>
+      <UPageCard
+        title="fuzzy-icon"
+        icon="i-lucide:squirrel"
+        description="Find similar icons in an existing icon set"
+        variant="naked"
+        :ui="{ footer: 'self-stretch' }"
+      >
+        <template #footer>
+          <ProjectCardActions
+            name="fuzzy-icon"
+            repository="CyanSalt/fuzzy-icon"
           />
         </template>
       </UPageCard>
