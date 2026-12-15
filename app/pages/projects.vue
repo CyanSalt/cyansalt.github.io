@@ -673,6 +673,7 @@ useSeoMeta({
           <ProjectCardActions
             name="extract-svg-icons"
             repository="CyanSalt/extract-svg-icons"
+            ai="pair"
           />
         </template>
       </UPageCard>
@@ -701,6 +702,7 @@ useSeoMeta({
           <ProjectCardActions
             name="fuzzy-icon"
             repository="CyanSalt/fuzzy-icon"
+            ai="pair"
           />
         </template>
       </UPageCard>
