@@ -56,7 +56,7 @@ useHead(() => ({
           ? 'lg:grid-cols-[minmax(10rem,1fr)_minmax(0,50rem)_minmax(0,1fr)]'
           : 'lg:grid-cols-[minmax(0,1fr)_minmax(0,50rem)_minmax(0,1fr)]',
         center: 'lg:col-span-1 lg:col-start-2 lg:px-8',
-        right: 'lg:col-span-1 lg:row-start-1 lg:me-0 lg:max-w-64',
+        right: 'lg:col-span-1 lg:row-start-1 lg:me-0',
       }"
     >
       <UPageBody as="article">
@@ -83,7 +83,8 @@ useHead(() => ({
           repo-id="MDEwOlJlcG9zaXRvcnk3MDU0ODA1NA=="
           category="Comments"
           category-id="DIC_kwDOBDR6Vs4DJJRP"
-          mapping="og:title"
+          mapping="specific"
+          :term="post.title"
           reactions-enabled="1"
           input-position="top"
           loading="lazy"

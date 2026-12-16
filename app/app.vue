@@ -4,7 +4,8 @@ import icon from './assets/icon.svg'
 import { useHead, useSeoMeta } from '#imports'
 
 useHead({
-  titleTemplate: title => `${title ? `${title} - ` : ''}@CyanSalt`,
+  titleTemplate: '%s %separator @CyanSalt',
+  templateParams: { separator: '-' },
   htmlAttrs: {
     lang: 'en',
   },
@@ -17,7 +18,7 @@ useHead({
 if (import.meta.server) {
   useSeoMeta({
     author: 'Sun Xiaoran',
-    ogTitle: '%s',
+    ogTitle: '%s %separator @CyanSalt',
     ogSiteName: '@CyanSalt',
     ogType: 'website',
   })

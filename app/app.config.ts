@@ -10,7 +10,7 @@ export default defineAppConfig({
         base: 'wrap-anywhere text-highlighted border-accented hover:text-primary',
       },
       blockquote: {
-        base: 'text-muted',
+        base: 'text-muted not-italic',
       },
       p: {
         base: 'text-wrap',
