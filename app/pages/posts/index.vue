@@ -1,5 +1,13 @@
 <script lang="ts" setup>
-import { computed, fromSQLDatetime, queryCollection, useAsyncData, useSeoMeta } from '#imports'
+import { computed, definePageMeta, fromSQLDatetime, queryCollection, useAsyncData, useSeoMeta } from '#imports'
+
+definePageMeta({
+  middleware(to, from) {
+    if (from.name === 'posts-slug') {
+      to.meta.viewTransition = true
+    }
+  },
+})
 
 const title = 'Articles'
 const description = 'My slop without AI :)'
@@ -52,6 +60,11 @@ const groups = computed(() => {
           label: 'whitespace-normal',
         }"
       >
+        <span
+          :style="{
+            'view-transition-name': `post-title-${post.path.slice('/posts/'.length)}`,
+          }"
+        >{{ post.title }}</span>
         <template #trailing>
           <NuxtTime
             :datetime="post.createdAt"

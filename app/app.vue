@@ -30,8 +30,10 @@ if (import.meta.server) {
     <NuxtPage v-slot="{ Component }">
       <UMain
         class="
+          [overflow-anchor:none]
           transition-[translate,opacity] ease-out duration-300
           motion-safe:starting:translate-y-8 motion-safe:starting:opacity-0
+          in-[:root:active-view-transition]:delay-150
         "
       >
         <component :is="Component" />

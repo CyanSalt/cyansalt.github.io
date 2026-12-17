@@ -1,9 +1,17 @@
 <script lang="ts" setup>
 import Giscus from '@giscus/vue'
-import { computed, createError, fromSQLDatetime, queryCollection, queryCollectionItemSurroundings, useAsyncData, useColorMode, useHead, useRoute } from '#imports'
+import { computed, createError, definePageMeta, fromSQLDatetime, queryCollection, queryCollectionItemSurroundings, useAsyncData, useColorMode, useHead, useRoute } from '#imports'
 import darkThemeCSS from '~/assets/giscus-dark.css?raw'
 import lightThemeCSS from '~/assets/giscus-light.css?raw'
 import giscusCSS from '~/assets/giscus.css?raw'
+
+definePageMeta({
+  middleware(to, from) {
+    if (from.name === 'posts') {
+      to.meta.viewTransition = true
+    }
+  },
+})
 
 const lightTheme = `data:text/css;charset=utf-8,${encodeURIComponent(lightThemeCSS + giscusCSS)}`
 const darkTheme = `data:text/css;charset=utf-8,${encodeURIComponent(darkThemeCSS + giscusCSS)}`
@@ -60,7 +68,15 @@ useHead(() => ({
       }"
     >
       <UPageBody as="article">
-        <UPageHeader :title="post.title" class="border-none mb-0" />
+        <UPageHeader class="border-none mb-0">
+          <template #title>
+            <span
+              :style="{
+                'view-transition-name': `post-title-${post.path.slice('/posts/'.length)}`,
+              }"
+            >{{ post.title }}</span>
+          </template>
+        </UPageHeader>
         <ContentRenderer :value="post" class="prose" />
         <p class="text-dimmed text-sm">
           Created on

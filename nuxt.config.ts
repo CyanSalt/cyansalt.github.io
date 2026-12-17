@@ -9,6 +9,12 @@ export default defineNuxtConfig({
   css: [
     '~/assets/main.css',
   ],
+  experimental: {
+    viewTransition: true,
+  },
+  app: {
+    viewTransition: false,
+  },
   routeRules: {
     '/': { prerender: true },
   },
